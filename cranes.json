@@ -1,0 +1,23 @@
+[
+ {
+  "id": "xgc400",
+  "name": "XCMG XGC400-I",
+  "maxT": 400,
+  "crane": "crane.json",
+  "charts": "charts.json"
+ },
+ {
+  "id": "sl6000",
+  "name": "Kobelco SL6000",
+  "maxT": 550,
+  "crane": "sl6000.json",
+  "charts": "sl6000.charts.json"
+ },
+ {
+  "id": "cc2400",
+  "name": "Demag CC 2400-1",
+  "maxT": 400,
+  "crane": "cc2400.json",
+  "charts": "cc2400.charts.json"
+ }
+]

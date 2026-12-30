@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Crawler crane ground pressure</title>
+<meta name="description" content="Ground bearing pressure calculator for crawler cranes: XCMG XGC400-I, Kobelco SL6000 and Demag CC 2400-1. Pick the crane from a dropdown. Set boom, radius and load, drag the crane round, and see track pressure through 360 degrees, chart capacity and mat thickness needed. Finds setups with the lowest ground pressure. White page with teal controls, live plan and side drawings. Also called GBP calculator, track pressure, lift planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eff0);--dim:light-dark(#535b62,#a3b3b6);--teal:light-dark(#0b5d63,#6cc5cb);--on:light-dark(#fff,#0d1416);--pale:light-dark(#e8f1f1,#152528);--rule:light-dark(#c9d2d4,#2f4145);--bad:light-dark(#b3260b,#ff9d85);--badbg:light-dark(#ffe3db,#4d1d10);--warnbg:light-dark(#fff0c2,#463608);--good:light-dark(#0b6b3a,#7fd6a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 16px}
+header .w{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:12px}
+h1{font-size:20px;margin:0;flex:1 1 200px;font-weight:700}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}p{margin:0 0 10px}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:0 12px}
+input[type=number],select{width:100%;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}button{cursor:pointer}button:hover{border-color:var(--teal)}
+button.pri{background:var(--teal);color:var(--on);border-color:var(--teal);font-weight:600}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--teal);padding:0;border:0;min-height:36px;background:none}
+#top{position:sticky;top:0;z-index:5;background:var(--pale);border-block:1px solid var(--rule)}
+#top .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;padding-block:12px;align-items:center}
+#big{font-size:clamp(38px,7vw,60px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}#big small{font-size:18px;font-weight:500}
+#unv{display:inline-block;background:var(--warnbg);font-weight:700;font-size:13px;padding:2px 8px;border-radius:4px;border:0;min-height:28px}
+#say{font-weight:600}#say.bad{color:var(--bad)}#say.good{color:var(--good)}#sub{font-size:14px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,8fr);gap:28px;padding-block:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#top .w{grid-template-columns:minmax(0,1fr);gap:4px}#top{position:sticky}#sub{font-size:13px}}
+.f{margin-bottom:16px}.f>label,.lab{display:block;font-size:14px;font-weight:500;margin-bottom:5px}.lab output{float:right;font-weight:400;color:var(--dim)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;padding:0 6px;font-size:15px;border-left:1px solid var(--rule)}.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on);font-weight:600}.seg button:disabled{opacity:.4;cursor:not-allowed}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}.step button{font-size:22px;padding:0}.step select,.step input{text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+section.q{border-top:2px solid var(--teal);padding-top:12px;margin-bottom:22px}
+.draw{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:480px){.draw{grid-template-columns:1fr}}
+svg{display:block;width:100%;touch-action:none;user-select:none}svg text{fill:var(--ink);font-family:Inter,system-ui,sans-serif}
+.box{border:1px solid var(--rule);border-radius:8px;padding:10px}.hint{font-size:13px;color:var(--dim);margin:6px 0 0}
+#msgs{list-style:none;margin:0 0 16px;padding:0}#msgs li{padding:9px 12px;border-radius:6px;margin-bottom:6px;background:var(--warnbg);font-size:15px}#msgs li.bad{background:var(--badbg)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}.nums div{border-top:1px solid var(--rule);padding-top:6px;font-size:13px;color:var(--dim)}.nums b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--rule)}summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}details>div{padding-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}.scroll{overflow-x:auto}
+#data input[type=number]{width:96px;min-height:40px;font-size:16px}#data input[type=checkbox]{width:24px;height:24px;min-height:0}
+#found button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:9px 12px;margin-bottom:6px}#found small{color:var(--dim)}#found b{font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:6px;background:var(--pale);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px}
+footer{font-size:14px;color:var(--dim);border-top:1px solid var(--rule);padding-block:16px 40px}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="w"><h1 data-t="title">Crawler crane ground pressure</h1><div class="seg" id="unit"></div><div class="seg" id="lang"></div><button id="pdf" hidden data-t="pdf">Save PDF</button></div></header>
+<div id="top" aria-live="polite"><div class="w"><div><div id="big">–</div><button id="unv"></button></div><div><div id="say" data-t="loading">Loading charts…</div><div id="sub"></div></div></div></div>
+<main class="w"><div class="grid"><div>
+<section class="q"><div class="f" style="margin:0"><label for="crane" data-t="crane" style="font-size:18px;font-weight:700">Choose the crane</label><select id="crane" style="min-height:52px;font-size:18px"></select><p class="hint" id="facts"></p></div></section>
+<section class="q"><h2 data-t="s1">1. The lift</h2>
+<div class="f"><label for="load" data-t="load">Load to lift (t)</label><div class="step"><button data-d="load,-5" aria-label="−5 t">−</button><input id="load" type="number" inputmode="decimal" min="0" step="any"><button data-d="load,5" aria-label="+5 t">+</button></div></div>
+<div class="f"><label class="lab" for="radius"><span data-t="radius">Radius (m)</span><output id="rr"></output></label><div class="step"><button data-d="radius,-1" aria-label="−1 m">−</button><input id="radius" type="number" inputmode="decimal" step="any"><button data-d="radius,1" aria-label="+1 m">+</button></div><input id="rs" type="range" step="0.5" aria-label="Radius"></div></section>
+<section class="q"><h2 data-t="s2">2. The setup</h2>
+<div class="f"><span class="lab" data-t="kind">Boom type</span><div class="seg" id="kind"></div></div>
+<div class="f"><div class="seg" id="sl"></div></div>
+<div class="two"><div class="f"><label for="boom" data-t="boom">Boom length (m)</label><select id="boom"></select></div>
+<div class="f"><label for="cwt" data-t="cwt">Rear counterweight (t)</label><select id="cwt"></select></div>
+<div class="f" data-if="jib"><label for="jib" data-t="jib">Jib length (m)</label><select id="jib"></select></div>
+<div class="f" data-if="jib"><label for="ang" data-t="ang">Boom angle (°)</label><select id="ang"></select></div>
+<div class="f" data-if="sl"><label for="slr" data-t="slr">Superlift radius (m)</label><select id="slr"></select></div>
+<div class="f" data-if="sl"><label for="slw" data-t="slw">Superlift weight (t)</label><select id="slw"></select></div></div>
+<button id="find" class="pri" style="width:100%" data-t="find">Find the setup with the lowest ground pressure</button><div id="found" style="margin-top:10px"></div></section>
+<section class="q"><h2 data-t="s3">3. The ground</h2>
+<div class="f"><label for="allow"><span data-t="allow">Allowed pressure</span> (<span class="u"></span>)</label><input id="allow" type="number" inputmode="decimal" min="0" step="any"></div>
+<div class="f"><label for="matType" data-t="mattype">Mat or plate</label><select id="matType"></select></div>
+<div class="two" data-if="custom"><div class="f"><label for="matWidth" data-t="mat">Mat width under each track (m)</label><input id="matWidth" type="number" inputmode="decimal" min="0" step="any"></div></div>
+<p class="hint" data-if="custom" data-t="mathint">Use the width that really spreads the load, not the full mat length. Your engineer must check mat bending and shear.</p>
+<div data-if="mat"><div class="two"><div class="f"><label for="matT" data-t="matt">Thickness of one layer (mm)</label><input id="matT" type="number" inputmode="decimal" min="1" step="any"></div>
+<div class="f"><label for="matLen" data-t="matlen">Mat length, across the crawler (m)</label><input id="matLen" type="number" inputmode="decimal" min="1" step="any"></div></div>
+<p class="hint" style="margin:-8px 0 14px" data-t="matdir">Mats lie crosswise: their length runs across the crawler width, side by side along the whole crawler.</p>
+<div class="f"><span class="lab" data-t="layers">Layers</span><div class="seg" id="layers"></div></div>
+<div class="box"><svg id="sec" role="img" aria-label="Mat cross-section"></svg><p id="matsay" style="margin:8px 0 0;font-weight:600"></p><p id="matneed" style="margin:4px 0 0"></p></div>
+<details style="border:0"><summary data-t="strength">Mat strength</summary><div><div class="two"><div class="f"><label for="matBend" data-t="bend">Allowed bending stress (MPa)</label><input id="matBend" type="number" inputmode="decimal" min="0" step="any"></div>
+<div class="f"><label for="matShear" data-t="shear">Allowed shear stress (MPa)</label><input id="matShear" type="number" inputmode="decimal" min="0" step="any"></div></div>
+<label class="row" style="align-items:center"><input type="checkbox" id="matConf" style="width:24px;height:24px;min-height:0"><span data-t="matconf">These match the mat certificate</span></label>
+<p class="hint" data-t="mathint2">Starting values are assumed. Checks bending, shear and deflection (1/100 of the overhang). Joints, damage and layers of different types are not checked.</p></div></details></div></section>
+<details><summary data-t="more">More options</summary><div><div class="two">
+<div class="f"><label for="hook" data-t="hook">Hook block</label><select id="hook"></select></div>
+<div class="f"><label for="rigging" data-t="rig">Slings and rigging (t)</label><input id="rigging" type="number" inputmode="decimal" min="0" step="any"></div>
+<div class="f"><label for="rope" data-t="rope">Hoist rope weight (t)</label><input id="rope" type="number" inputmode="decimal" min="0" step="any"></div>
+<div class="f"><label for="daf" data-t="daf">Dynamic factor on load</label><input id="daf" type="number" inputmode="decimal" min="1" step="any"></div>
+<div class="f"><label for="from" data-t="from">Slew from (°)</label><input id="from" type="number" inputmode="numeric"></div>
+<div class="f"><label for="to" data-t="to">Slew to (°)</label><input id="to" type="number" inputmode="numeric"></div>
+<div class="f"><label for="limit" data-t="limit">Capacity limit (% of chart)</label><input id="limit" type="number" inputmode="numeric" min="1" max="100"></div>
+<div class="f"><label for="matWeight" data-t="matw">Mat weight (t/m²)</label><input id="matWeight" type="number" inputmode="decimal" min="0" step="any"></div>
+<div class="f" data-if="sl"><label for="pull" data-t="pull">Superlift weight carried by crane (t)</label><input id="pull" type="number" inputmode="decimal" min="0" step="any"></div></div></div></details>
+<details><summary data-t="saved">Saved lifts</summary><div><div class="step" style="grid-template-columns:minmax(0,1fr) auto"><input id="name" aria-label="Name" maxlength="60"><button id="save" data-t="save">Save</button></div><div id="saves" class="row" style="margin-top:10px"></div></div></details>
+</div><div>
+<ul id="msgs"></ul>
+<div class="draw"><div class="box"><h3 data-t="plan">From above</h3><svg id="plan" viewBox="-11 -11 22 22" role="img" aria-label="Plan view"></svg><p class="hint" data-t="planhint">Drag the boom round to change slew.</p></div>
+<div class="box"><h3 data-t="side">From the side</h3><svg id="side" role="img" aria-label="Side view"></svg><p class="hint" data-t="sidehint">Drag the hook to change radius.</p></div></div>
+<div class="f" style="margin-top:14px"><label class="lab" for="slew"><span data-t="slew">Slew angle</span><output id="so"></output></label><input id="slew" type="range" min="0" max="359" step="1"><div class="row" id="quick"></div></div>
+<div class="box"><h3 data-t="chart">Highest track pressure all the way round</h3><svg id="line" height="230" role="img" aria-label="Pressure by slew angle"></svg></div>
+<div class="nums" id="nums"></div>
+<details id="dd"><summary data-t="data">Crane data: check and confirm</summary><div><p data-t="datap">Confirm each value against your own crane or a manufacturer’s drawing. UNVERIFIED goes away when every row is ticked.</p><div class="scroll"><table id="data"></table></div><button id="reset" data-t="reset" style="margin-top:10px">Restore original data</button></div></details>
+<details><summary data-t="wt">Weights used</summary><div class="scroll"><table id="wts"></table></div></details>
+</div></div></main>
+<footer><div class="w"><span data-t="foot">Planning tool only. It does not replace the crane’s load moment limiter, the manufacturer’s charts or an engineer’s approval. Wind, slope, travel and dynamic effects are not included.</span></div></footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>addEventListener('error',e=>{const s=document.getElementById('say');if(s&&!window.appReady)s.textContent='This page did not load fully. Please reload it.'})</script>
+</body></html>

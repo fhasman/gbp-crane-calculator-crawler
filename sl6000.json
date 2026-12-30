@@ -1,0 +1,341 @@
+{
+ "id": "sl6000",
+ "name": "Kobelco SL6000",
+ "maxT": 550,
+ "ropeKgPerM": 3.85,
+ "ropeSingle": {},
+ "fam": {
+  "kinds": [
+   [
+    "HD",
+    "Heavy duty",
+    "Heavy duty"
+   ],
+   [
+    "SB",
+    "Standard",
+    "Standar"
+   ],
+   [
+    "LG",
+    "Long",
+    "Panjang"
+   ],
+   [
+    "LJ",
+    "Luffing jib",
+    "Luffing jib"
+   ]
+  ],
+  "sls": [
+   [
+    "STD",
+    "Standard",
+    "Standar"
+   ],
+   [
+    "HL",
+    "HL mast",
+    "Mast HL"
+   ],
+   [
+    "SHL",
+    "SHL + pallet",
+    "SHL + pallet"
+   ]
+  ],
+  "cond": {
+   "HD-STD": {
+    "kind": "HD",
+    "sl": "STD",
+    "jib": false,
+    "mast": false,
+    "ballast": false
+   },
+   "HD-HL": {
+    "kind": "HD",
+    "sl": "HL",
+    "jib": false,
+    "mast": true,
+    "ballast": false
+   },
+   "HD-SHL": {
+    "kind": "HD",
+    "sl": "SHL",
+    "jib": false,
+    "mast": true,
+    "ballast": true,
+    "ref": [
+     "HD-HL",
+     "HD-STD"
+    ]
+   },
+   "SB-STD": {
+    "kind": "SB",
+    "sl": "STD",
+    "jib": false,
+    "mast": false,
+    "ballast": false
+   },
+   "SB-HL": {
+    "kind": "SB",
+    "sl": "HL",
+    "jib": false,
+    "mast": true,
+    "ballast": false
+   },
+   "SB-SHL": {
+    "kind": "SB",
+    "sl": "SHL",
+    "jib": false,
+    "mast": true,
+    "ballast": true,
+    "ref": [
+     "SB-HL",
+     "SB-STD"
+    ]
+   },
+   "LG-STD": {
+    "kind": "LG",
+    "sl": "STD",
+    "jib": false,
+    "mast": false,
+    "ballast": false
+   },
+   "LG-HL": {
+    "kind": "LG",
+    "sl": "HL",
+    "jib": false,
+    "mast": true,
+    "ballast": false
+   },
+   "LG-SHL": {
+    "kind": "LG",
+    "sl": "SHL",
+    "jib": false,
+    "mast": true,
+    "ballast": true,
+    "ref": [
+     "LG-HL",
+     "LG-STD"
+    ]
+   },
+   "LJ-STD": {
+    "kind": "LJ",
+    "sl": "STD",
+    "jib": true,
+    "mast": false,
+    "ballast": false
+   },
+   "LJ-HL": {
+    "kind": "LJ",
+    "sl": "HL",
+    "jib": true,
+    "mast": true,
+    "ballast": false
+   },
+   "LJ-SHL": {
+    "kind": "LJ",
+    "sl": "SHL",
+    "jib": true,
+    "mast": true,
+    "ballast": true,
+    "ref": [
+     "LJ-HL",
+     "LJ-STD"
+    ]
+   }
+  }
+ },
+ "slRadii": [
+  11,
+  13,
+  16
+ ],
+ "start": {
+  "kind": "SB",
+  "sl": "STD",
+  "cwt": "180+50",
+  "boom": 48,
+  "jib": 42,
+  "ang": 76,
+  "slr": 13
+ },
+ "geometry": {
+  "gauge": 8.4,
+  "trackLength": 10.19,
+  "trackWidth": 1.5,
+  "footX": 2.0,
+  "footH": 2.86,
+  "headOffset": 1.35,
+  "cwtX": -6.49,
+  "upperX": -1.0,
+  "mastX": -2.7,
+  "slmastX": -5.5,
+  "jibCg": 0.42
+ },
+ "weights": {
+  "tracks": 80,
+  "under": 20.4,
+  "upper": 31.1,
+  "mast": 12.5,
+  "slmast": 24
+ },
+ "booms": {
+  "HD": {
+   "w0": 30,
+   "w1": 0.35,
+   "head": 1.35
+  },
+  "SB": {
+   "w0": 26.7,
+   "w1": 0.419,
+   "head": 1.52
+  },
+  "LG": {
+   "w0": 4.1,
+   "w1": 0.56,
+   "head": 0.48
+  },
+  "LJ": {
+   "w0": 26.7,
+   "w1": 0.419,
+   "head": 1.52
+  }
+ },
+ "boomCg": 0.48,
+ "jibLine": {
+  "w0": 6,
+  "w1": 0.33
+ },
+ "hooks": [
+  {
+   "max": 14,
+   "w": 0.9
+  },
+  {
+   "max": 40,
+   "w": 2
+  },
+  {
+   "max": 70,
+   "w": 3.1
+  },
+  {
+   "max": 120,
+   "w": 4.5
+  },
+  {
+   "max": 200,
+   "w": 7.1
+  },
+  {
+   "max": 300,
+   "w": 9.9
+  },
+  {
+   "max": 550,
+   "w": 11.7
+  }
+ ],
+ "data": [
+  [
+   "geometry.gauge",
+   "gauge",
+   "m",
+   "published",
+   "Brochure p. 7: 9.9 m overall less one 1.5 m shoe"
+  ],
+  [
+   "geometry.trackLength",
+   "trackLength",
+   "m",
+   "published",
+   "Brochure p. 6: 424 t at 136 kPa on 1.5 m shoes. The drawing on p. 7 scales to 10.15 m"
+  ],
+  [
+   "geometry.trackWidth",
+   "trackWidth",
+   "m",
+   "published",
+   "Brochure p. 6"
+  ],
+  [
+   "weights.tracks",
+   "tracks",
+   "t",
+   "assumed",
+   "2 × 40 t, from a web search summary of a US spec sheet. I could not open the sheet. Agrees with the 424 t total"
+  ],
+  [
+   "weights.under",
+   "under",
+   "t",
+   "published",
+   "Brochure p. 67: 51.5 t base machine less 31.1 t upper"
+  ],
+  [
+   "weights.upper",
+   "upper",
+   "t",
+   "published",
+   "Brochure p. 67: 32.0 t less 0.9 t connecting device"
+  ],
+  [
+   "geometry.upperX",
+   "upperX",
+   "m",
+   "assumed",
+   "Not published"
+  ],
+  [
+   "geometry.cwtX",
+   "cwtX",
+   "m",
+   "chart",
+   "Scaled from the drawing on p. 7"
+  ],
+  [
+   "weights.mast",
+   "mast",
+   "t",
+   "published",
+   "Brochure p. 67: 64.0 t less 51.5 t"
+  ],
+  [
+   "geometry.mastX",
+   "mastX",
+   "m",
+   "chart",
+   "Scaled from the drawing on p. 7, middle of the mast"
+  ],
+  [
+   "geometry.footX",
+   "footX",
+   "m",
+   "published",
+   "Brochure p. 7"
+  ],
+  [
+   "boom",
+   "boomData",
+   "",
+   "assumed",
+   "Not in the brochure. Worked back from the load charts: the weight that puts the tipping limit where the charts have it. The 24 m heavy boom agrees with what is left of the 424 t total"
+  ],
+  [
+   "weights.slmast",
+   "slmast",
+   "t",
+   "assumed",
+   "Not in the brochure. Worked back from the load charts: the weight that puts the tipping limit where the charts have it"
+  ],
+  [
+   "geometry.slmastX",
+   "slmastX",
+   "m",
+   "assumed",
+   "Middle of a 30 m mast with its point at 11 to 16 m"
+  ]
+ ]
+}

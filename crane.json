@@ -1,0 +1,339 @@
+{
+ "id": "xgc400",
+ "name": "XCMG XGC400-I",
+ "maxT": 400,
+ "fam": {
+  "kinds": [
+   [
+    "H",
+    "Heavy",
+    "Berat"
+   ],
+   [
+    "L",
+    "Light",
+    "Ringan"
+   ],
+   [
+    "J",
+    "Tower jib",
+    "Tower jib"
+   ]
+  ],
+  "sls": [
+   [
+    "STD",
+    "No superlift",
+    "Tanpa superlift"
+   ],
+   [
+    "SL",
+    "Superlift",
+    "Superlift"
+   ]
+  ],
+  "cond": {
+   "HB": {
+    "kind": "H",
+    "sl": "STD",
+    "jib": false,
+    "mast": false,
+    "ballast": false
+   },
+   "LB": {
+    "kind": "L",
+    "sl": "STD",
+    "jib": false,
+    "mast": false,
+    "ballast": false
+   },
+   "HW": {
+    "kind": "J",
+    "sl": "STD",
+    "jib": true,
+    "mast": false,
+    "ballast": false
+   },
+   "SHB": {
+    "kind": "H",
+    "sl": "SL",
+    "jib": false,
+    "mast": true,
+    "ballast": true
+   },
+   "SLB": {
+    "kind": "L",
+    "sl": "SL",
+    "jib": false,
+    "mast": true,
+    "ballast": true
+   },
+   "SHW": {
+    "kind": "J",
+    "sl": "SL",
+    "jib": true,
+    "mast": true,
+    "ballast": true
+   }
+  }
+ },
+ "start": {
+  "kind": "H",
+  "sl": "STD",
+  "cwt": "150+40",
+  "boom": 48,
+  "jib": 36,
+  "ang": 85,
+  "slr": 16
+ },
+ "ropeKgPerM": 3.85,
+ "ropeSingle": {
+  "1": 16.2,
+  "2": 32.2,
+  "3": 50.0,
+  "4": 63.5,
+  "5": 78.8,
+  "6": 93.9,
+  "7": 108.7,
+  "8": 123.3,
+  "9": 137.7,
+  "10": 151.9,
+  "11": 165.9,
+  "12": 179.7,
+  "13": 193.2,
+  "14": 206.6,
+  "15": 219.7,
+  "16": 232.7,
+  "17": 245.4,
+  "18": 258.0,
+  "19": 270.4,
+  "20": 282.6,
+  "21": 294.6,
+  "22": 306.4,
+  "23": 318.1,
+  "24": 329.6,
+  "25": 340.9,
+  "26": 350.0,
+  "27": 350.0
+ },
+ "jibStruts": 8.73,
+ "geometry": {
+  "gauge": 7.2,
+  "trackLength": 9.44,
+  "trackWidth": 1.2,
+  "footX": 1.65,
+  "footH": 2.51,
+  "headOffset": 1.35,
+  "cwtX": -6.15,
+  "baseX": 0,
+  "winchX": -1.8,
+  "mastX": -3.6,
+  "slmastX": -6.0
+ },
+ "weights": {
+  "tracks": 61.8,
+  "base": 47.9,
+  "carbody": 40,
+  "winch": 9.56,
+  "mast": 9.8,
+  "slmast": 20.55
+ },
+ "boom": {
+  "butt": 13.34,
+  "buttLen": 10.5,
+  "head": 5.19,
+  "headLen": 1.5
+ },
+ "heavyBoom": {
+  "24": 25.03,
+  "30": 27.57,
+  "36": 30.82,
+  "42": 33.39,
+  "48": 36.64,
+  "54": 38.66,
+  "60": 41.91,
+  "66": 43.93,
+  "72": 47.18,
+  "78": 50.05,
+  "84": 53.3,
+  "90": 55.32,
+  "96": 58.57
+ },
+ "lightBoom": {
+  "42": 27.96,
+  "48": 32.03,
+  "54": 33.78,
+  "60": 37.3,
+  "66": 39.05,
+  "72": 42.57,
+  "78": 44.32,
+  "84": 45.7,
+  "90": 47.45,
+  "96": 48.67,
+  "102": 50.42,
+  "108": 53.67,
+  "114": 56.72,
+  "120": 58.47,
+  "126": 61.72
+ },
+ "jib": {
+  "24": 19.49,
+  "30": 19.57,
+  "36": 22.62,
+  "42": 22.54,
+  "48": 25.59,
+  "54": 25.68,
+  "60": 28.73,
+  "66": 28.65,
+  "72": 31.7,
+  "78": 33.45,
+  "84": 35.2
+ },
+ "hooks": [
+  {
+   "max": 16,
+   "w": 0.88
+  },
+  {
+   "max": 50,
+   "w": 2.43
+  },
+  {
+   "max": 160,
+   "w": 3.91
+  },
+  {
+   "max": 260,
+   "w": 3.94
+  },
+  {
+   "max": 350,
+   "w": 6.16
+  },
+  {
+   "max": 400,
+   "w": 6.6
+  }
+ ],
+ "data": [
+  [
+   "geometry.gauge",
+   "gauge",
+   "m",
+   "assumed",
+   "Not published anywhere we could reach. Worked back from the 33 heavy boom charts: they agree on a tipping line 3.5 to 3.9 m from centre. Confirm on site with a tape"
+  ],
+  [
+   "geometry.trackLength",
+   "trackLength",
+   "m",
+   "chart",
+   "Scaled from manual drawing p. 1-2, wheel centre to wheel centre. A dealer page says 9.5 m"
+  ],
+  [
+   "geometry.trackWidth",
+   "trackWidth",
+   "m",
+   "published",
+   "Tiong Woon spec sheet"
+  ],
+  [
+   "weights.tracks",
+   "tracks",
+   "t",
+   "published",
+   "Tiong Woon spec sheet, 2 × 30.9"
+  ],
+  [
+   "weights.base",
+   "base",
+   "t",
+   "published",
+   "Tiong Woon spec sheet, basic machine"
+  ],
+  [
+   "geometry.baseX",
+   "baseX",
+   "m",
+   "assumed",
+   "Taken as centred on the slew axis"
+  ],
+  [
+   "weights.carbody",
+   "carbody",
+   "t",
+   "published",
+   "Tiong Woon spec sheet. Manual pages disagree on which counterweight this is"
+  ],
+  [
+   "geometry.cwtX",
+   "cwtX",
+   "m",
+   "chart",
+   "Scaled from manual drawing p. 1-2, middle of the slab stack"
+  ],
+  [
+   "weights.winch",
+   "winch",
+   "t",
+   "published",
+   "Tiong Woon spec sheet"
+  ],
+  [
+   "geometry.winchX",
+   "winchX",
+   "m",
+   "chart",
+   "Scaled from manual drawing p. 1-2, between the two drums"
+  ],
+  [
+   "weights.mast",
+   "mast",
+   "t",
+   "published",
+   "Tiong Woon spec sheet"
+  ],
+  [
+   "geometry.mastX",
+   "mastX",
+   "m",
+   "chart",
+   "Scaled from manual drawing p. 1-2, middle of the mast"
+  ],
+  [
+   "geometry.footX",
+   "footX",
+   "m",
+   "chart",
+   "Drawing p. 1-2; matches angle and radius pairs in the TBM charts within 3 cm"
+  ],
+  [
+   "geometry.headOffset",
+   "headOffset",
+   "m",
+   "chart",
+   "From angle and radius pairs in the TBM charts"
+  ],
+  [
+   "boom",
+   "boomData",
+   "",
+   "assumed",
+   "Published part weights, but the order of inserts is assumed. Pendants and ropes not included. Long light booms look too heavy"
+  ],
+  [
+   "weights.slmast",
+   "slmast",
+   "t",
+   "assumed",
+   "weights.json estimate"
+  ],
+  [
+   "geometry.slmastX",
+   "slmastX",
+   "m",
+   "assumed",
+   "Middle of a 30 m mast at 13 m radius, drawing p. 2-2-2"
+  ]
+ ]
+}

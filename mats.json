@@ -1,0 +1,9 @@
+{
+ "note": "Strengths are assumed starting values, not from a certificate. bend and shear are allowable stresses in MPa, E in GPa, density in t/m3, sizes in mm and m.",
+ "deflectionLimit": 100,
+ "types": [
+  {"id": "s235", "en": "Steel plate S235 / SS400", "id_": "Plat baja S235 / SS400", "shape": "plate", "bend": 157, "shear": 90, "E": 210, "density": 7.85, "t": 20, "len": 6, "step": 1, "max": 100},
+  {"id": "s355", "en": "Steel plate S355", "id_": "Plat baja S355", "shape": "plate", "bend": 237, "shear": 137, "E": 210, "density": 7.85, "t": 20, "len": 6, "step": 1, "max": 100},
+  {"id": "azobe", "en": "Azobe timber mat", "id_": "Mat kayu azobe", "shape": "timber", "bend": 20, "shear": 2, "E": 14, "density": 1.1, "t": 250, "len": 6, "step": 5, "max": 600}
+ ]
+}

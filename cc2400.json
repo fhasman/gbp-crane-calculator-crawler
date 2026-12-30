@@ -1,0 +1,298 @@
+{
+ "id": "cc2400",
+ "name": "Demag CC 2400-1",
+ "maxT": 400,
+ "ropeKgPerM": 3.85,
+ "ropeSingle": {},
+ "fam": {
+  "kinds": [
+   [
+    "SH",
+    "SH",
+    "SH"
+   ],
+   [
+    "LH",
+    "SH/LH",
+    "SH/LH"
+   ],
+   [
+    "SGL",
+    "SGL_S1",
+    "SGL_S1"
+   ],
+   [
+    "SW",
+    "SW luffing jib",
+    "SW luffing jib"
+   ]
+  ],
+  "sls": [
+   [
+    "STD",
+    "No superlift",
+    "Tanpa superlift"
+   ],
+   [
+    "SL",
+    "Superlift",
+    "Superlift"
+   ]
+  ],
+  "cond": {
+   "SH": {
+    "kind": "SH",
+    "sl": "STD",
+    "jib": false,
+    "mast": false,
+    "ballast": false
+   },
+   "LH": {
+    "kind": "LH",
+    "sl": "STD",
+    "jib": false,
+    "mast": false,
+    "ballast": false
+   },
+   "SGL": {
+    "kind": "SGL",
+    "sl": "STD",
+    "jib": false,
+    "mast": false,
+    "ballast": false
+   },
+   "SW": {
+    "kind": "SW",
+    "sl": "STD",
+    "jib": true,
+    "mast": false,
+    "ballast": false
+   },
+   "SH-SL": {
+    "kind": "SH",
+    "sl": "SL",
+    "jib": false,
+    "mast": true,
+    "ballast": true,
+    "ref": [
+     "SH-SL",
+     "SH"
+    ]
+   },
+   "LH-SL": {
+    "kind": "LH",
+    "sl": "SL",
+    "jib": false,
+    "mast": true,
+    "ballast": true,
+    "ref": [
+     "LH-SL",
+     "LH"
+    ]
+   },
+   "SGL-SL": {
+    "kind": "SGL",
+    "sl": "SL",
+    "jib": false,
+    "mast": true,
+    "ballast": true,
+    "ref": [
+     "LH-SL",
+     "SGL"
+    ]
+   },
+   "SW-SL": {
+    "kind": "SW",
+    "sl": "SL",
+    "jib": true,
+    "mast": true,
+    "ballast": true,
+    "ref": [
+     "SW-SL",
+     "SW"
+    ]
+   }
+  }
+ },
+ "slRadii": [
+  9,
+  11,
+  13,
+  15
+ ],
+ "start": {
+  "kind": "SH",
+  "sl": "STD",
+  "cwt": "160+40",
+  "boom": 48,
+  "jib": 36,
+  "ang": 75,
+  "slr": 15
+ },
+ "above": {
+  "t": 316,
+  "en": "Above 316 t this crane needs the heavy-duty head HA 400 t and the 400 t sheave set.",
+  "id": "Di atas 316 t crane ini butuh heavy-duty head HA 400 t dan set sheave 400 t."
+ },
+ "geometry": {
+  "gauge": 7.25,
+  "trackLength": 9.0,
+  "trackWidth": 1.2,
+  "footX": 1.9,
+  "footH": 2.315,
+  "headOffset": 1.0,
+  "cwtX": -5.92,
+  "upperX": -1.0,
+  "slmastX": -4.5,
+  "jibCg": 0.42
+ },
+ "weights": {
+  "tracks": 51.8,
+  "under": 23,
+  "upper": 41.2,
+  "slmast": 9
+ },
+ "booms": {
+  "SH": {
+   "w0": 10.9,
+   "w1": 0.44
+  },
+  "LH": {
+   "w0": 2.8,
+   "w1": 0.411
+  },
+  "SGL": {
+   "w0": -2.7,
+   "w1": 0.529
+  },
+  "SW": {
+   "w0": 10.9,
+   "w1": 0.44
+  }
+ },
+ "boomCg": 0.48,
+ "jibLine": {
+  "w0": 8,
+  "w1": 0.25
+ },
+ "hooks": [
+  {
+   "max": 100,
+   "w": 3.5,
+   "lines": 7
+  },
+  {
+   "max": 158,
+   "w": 4.2,
+   "lines": 11
+  },
+  {
+   "max": 200,
+   "w": 5.0,
+   "lines": 15
+  },
+  {
+   "max": 312,
+   "w": 6.4,
+   "lines": 23
+  },
+  {
+   "max": 400,
+   "w": 7.4,
+   "lines": 30
+  }
+ ],
+ "data": [
+  [
+   "geometry.gauge",
+   "gauge",
+   "m",
+   "published",
+   "Brochure p. 7"
+  ],
+  [
+   "geometry.trackLength",
+   "trackLength",
+   "m",
+   "chart",
+   "Scaled from the drawing on p. 7, wheel centre to wheel centre. 10.25 m overall"
+  ],
+  [
+   "geometry.trackWidth",
+   "trackWidth",
+   "m",
+   "published",
+   "Brochure p. 9, and p. 7: 8.45 m overall less 7.25 m. The p. 7 drawing also prints 1500. 1.0 m and 1.5 m shoes are optional (p. 78): measure your crane"
+  ],
+  [
+   "weights.tracks",
+   "tracks",
+   "t",
+   "published",
+   "Brochure p. 9: 2 × 25.9 t. With 1.2 m shoes"
+  ],
+  [
+   "weights.under",
+   "under",
+   "t",
+   "published",
+   "Brochure p. 9, with jacks and quick-connection"
+  ],
+  [
+   "weights.upper",
+   "upper",
+   "t",
+   "published",
+   "Brochure p. 9, with 3 winches and A-frame"
+  ],
+  [
+   "geometry.upperX",
+   "upperX",
+   "m",
+   "assumed",
+   "Not published"
+  ],
+  [
+   "geometry.cwtX",
+   "cwtX",
+   "m",
+   "chart",
+   "Scaled from the drawing on p. 7. The charts point to about 5.6 m"
+  ],
+  [
+   "geometry.footX",
+   "footX",
+   "m",
+   "published",
+   "Brochure p. 7"
+  ],
+  [
+   "geometry.headOffset",
+   "headOffset",
+   "m",
+   "assumed",
+   "Not published"
+  ],
+  [
+   "boom",
+   "boomData",
+   "",
+   "assumed",
+   "Not in the brochure. Worked back from the load charts: the weight that puts the tipping limit where the charts have it. About 4 t heavier at 24 m than the 235 t total suggests"
+  ],
+  [
+   "weights.slmast",
+   "slmast",
+   "t",
+   "assumed",
+   "Not in the brochure. Worked back from the load charts: the weight that puts the tipping limit where the charts have it"
+  ],
+  [
+   "geometry.slmastX",
+   "slmastX",
+   "m",
+   "assumed",
+   "Middle of a 30 m mast with its point at 9 m"
+  ]
+ ]
+}
